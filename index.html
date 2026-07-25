@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>도전! 초등 6학년 관용표현 왕</title>
+  <!-- 구글 폰트 (고운돋움, 나눔고딕) 불러오기 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet">
+  <!-- 외부 스타일시트 연결 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- 1. 메인 시작 화면 -->
+    <section id="main-screen" class="screen active">
+      <div class="card main-card">
+        <div class="icon-container">🏆</div>
+        <h1 class="main-title">도전! 초등 6학년<br><span class="highlight">관용표현 왕</span></h1>
+        <p class="main-description">
+          초등학교 6학년 국어 시간에 배우는 필수 관용표현!<br>
+          재미있는 퀴즈 5문제를 풀고 관용표현의 달인이 되어보세요.
+        </p>
+        <button id="start-btn" class="btn btn-primary btn-bounce">퀴즈 시작하기 🚀</button>
+      </div>
+    </section>
+
+    <!-- 2. 퀴즈 진행 화면 -->
+    <section id="quiz-screen" class="screen hidden">
+      <div class="card quiz-card">
+        <!-- 진행 바 및 카운터 -->
+        <div class="quiz-header">
+          <span id="progress-text" class="progress-text">1 / 5 문제</span>
+          <div class="progress-bar-bg">
+            <div id="progress-gauge" class="progress-gauge" style="width: 20%;"></div>
+          </div>
+        </div>
+
+        <!-- 문제 텍스트 -->
+        <div class="question-container">
+          <p id="question-text" class="question-text">질문 내용이 로드되는 중입니다...</p>
+        </div>
+
+        <!-- 4지선다 보기 리스트 -->
+        <div id="options-container" class="options-container">
+          <!-- 보기 버튼들이 자바스크립트로 동적 렌더링됩니다 -->
+        </div>
+
+        <!-- 하단 네비게이션 버튼 -->
+        <div class="quiz-navigation">
+          <button id="prev-btn" class="btn btn-secondary" disabled>이전 문제로</button>
+          <button id="next-btn" class="btn btn-primary" disabled>다음 문제로 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 결과 및 오답 노트 화면 -->
+    <section id="result-screen" class="screen hidden">
+      <div class="card result-card">
+        <h2 class="result-title">🎉 퀴즈 결과 🎉</h2>
+        
+        <!-- 점수 및 등급 피드백 -->
+        <div class="score-section">
+          <div class="score-circle">
+            <span id="score-text" class="score-number">0</span>
+            <span class="score-unit">점</span>
+          </div>
+          <p id="feedback-message" class="feedback-message">피드백 내용이 로드됩니다.</p>
+        </div>
+
+        <!-- 오답 확인 목록 (틀린 문제와 해설) -->
+        <div class="review-section">
+          <h3>✍️ 오답 노트 & 정답 확인</h3>
+          <div id="review-list" class="review-list">
+            <!-- 동적으로 오답 노트가 렌더링됩니다 -->
+          </div>
+        </div>
+
+        <!-- 다시 하기 버튼 -->
+        <div class="result-navigation">
+          <button id="retry-btn" class="btn btn-primary btn-bounce">다시 도전하기 🔄</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 외부 스크립트 연결 -->
+  <script src="app.js"></script>
+</body>
+</html>
